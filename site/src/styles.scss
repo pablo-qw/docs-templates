@@ -1,0 +1,43 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  color-scheme: dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: dark,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% -10%, rgb(56 189 248 / 16%), transparent 36rem),
+    radial-gradient(circle at 85% 100%, rgb(37 99 235 / 14%), transparent 42rem),
+    #070d19;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--mat-sys-primary) 40%, transparent);
+  color: var(--mat-sys-on-primary);
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-shape: 0.75rem;
+}

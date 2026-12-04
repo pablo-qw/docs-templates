@@ -1,0 +1,100 @@
+<a class="skip-link" href="#arquivos">Pular para os arquivos</a>
+
+<main class="page">
+  <header class="hero">
+    <div class="hero__icon" aria-hidden="true">
+      <mat-icon>folder_open</mat-icon>
+    </div>
+
+    <p class="hero__eyebrow">Repositório de documentos</p>
+    <h1>Documentos e Templates</h1>
+    <p class="hero__subtitle">
+      Modelos e arquivos prontos para Word, Excel, PowerPoint e configuração. Baixe ou copie o
+      link direto de cada documento.
+    </p>
+
+    <div class="hero__meta">
+      <span>
+        <mat-icon aria-hidden="true">inventory_2</mat-icon>
+        {{ totalFiles }} arquivos
+      </span>
+      <span>
+        <mat-icon aria-hidden="true">cloud_download</mat-icon>
+        Download direto
+      </span>
+      <span>
+        <mat-icon aria-hidden="true">public</mat-icon>
+        GitHub Pages
+      </span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Busca e filtros">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search">
+      <mat-label>Buscar arquivo</mat-label>
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input
+        matInput
+        type="search"
+        placeholder="Nome, tipo ou descrição"
+        [value]="query()"
+        (input)="updateQuery($event)"
+      />
+
+      @if (query()) {
+        <button
+          matIconButton
+          matSuffix
+          type="button"
+          aria-label="Limpar busca"
+          (click)="clearSearch()"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-chip-listbox
+      class="filters"
+      aria-label="Filtrar por tipo de arquivo"
+      [value]="category()"
+      (change)="selectCategory($event)"
+    >
+      @for (option of categories; track option.id) {
+        <mat-chip-option [value]="option.id">
+          {{ option.label }}
+          <span class="filters__count">{{ countFor(option.id) }}</span>
+        </mat-chip-option>
+      }
+    </mat-chip-listbox>
+  </section>
+
+  <section id="arquivos" class="files" aria-labelledby="files-title">
+    <div class="files__header">
+      <h2 id="files-title">{{ activeCategoryLabel() }}</h2>
+      <span class="files__count" aria-live="polite">
+        {{ filteredFiles().length }} de {{ totalFiles }} arquivos
+      </span>
+    </div>
+
+    @if (filteredFiles().length > 0) {
+      <div class="files__grid">
+        @for (file of filteredFiles(); track file.path) {
+          <app-document-card [file]="file" (copyLink)="copyLink($event)" />
+        }
+      </div>
+    } @else {
+      <mat-card appearance="outlined" class="empty-state">
+        <mat-icon aria-hidden="true">search_off</mat-icon>
+        <h2>Nenhum arquivo encontrado</h2>
+        <p>Ajuste a busca ou selecione outra categoria.</p>
+        <button matButton="outlined" type="button" (click)="clearFilters()">Limpar filtros</button>
+      </mat-card>
+    }
+  </section>
+
+  <footer class="footer">
+    <mat-icon aria-hidden="true">bolt</mat-icon>
+    <span>Angular {{ angularVersion }} · SSG · Hospedado via GitHub Pages</span>
+  </footer>
+</main>
