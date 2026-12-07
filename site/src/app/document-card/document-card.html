@@ -1,0 +1,29 @@
+<mat-card appearance="outlined" class="file-card" [attr.data-category]="file().category">
+  <div class="file-card__badge" aria-hidden="true">
+    <mat-icon>{{ file().icon }}</mat-icon>
+    <span>{{ file().extension }}</span>
+  </div>
+
+  <div class="file-card__body">
+    <h2 class="file-card__name">{{ file().name }}</h2>
+    <p class="file-card__description">{{ file().description }}</p>
+    <code class="file-card__path">{{ file().path }}</code>
+  </div>
+
+  <div class="file-card__actions">
+    <button
+      matIconButton
+      type="button"
+      [attr.aria-label]="'Copiar link de ' + file().name"
+      matTooltip="Copiar link"
+      (click)="copyLink.emit(file())"
+    >
+      <mat-icon>link</mat-icon>
+    </button>
+
+    <a matButton="filled" [href]="file().path" [download]="file().name">
+      <mat-icon>download</mat-icon>
+      Baixar
+    </a>
+  </div>
+</mat-card>

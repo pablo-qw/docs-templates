@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.file-card {
+  --file-accent: #38bdf8;
+  --file-accent-soft: color-mix(in srgb, var(--file-accent) 16%, transparent);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.15rem;
+  border-color: color-mix(in srgb, var(--mat-sys-outline) 55%, transparent);
+  background:
+    linear-gradient(120deg, var(--file-accent-soft), transparent 42%),
+    var(--mat-sys-surface-container-low);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--file-accent) 65%, var(--mat-sys-outline));
+    box-shadow: 0 18px 40px color-mix(in srgb, #000 22%, transparent);
+    transform: translateY(-2px);
+  }
+
+  &[data-category='word'] {
+    --file-accent: #60a5fa;
+  }
+
+  &[data-category='excel'] {
+    --file-accent: #4ade80;
+  }
+
+  &[data-category='powerpoint'] {
+    --file-accent: #fb923c;
+  }
+
+  &[data-category='outros'] {
+    --file-accent: #c084fc;
+  }
+}
+
+.file-card__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 1px solid color-mix(in srgb, var(--file-accent) 45%, transparent);
+  border-radius: 1rem;
+  background: var(--file-accent-soft);
+  color: var(--file-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  mat-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+    font-size: 1.6rem;
+  }
+}
+
+.file-card__body {
+  min-width: 0;
+}
+
+.file-card__name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.file-card__description {
+  margin: 0.2rem 0 0.45rem;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.file-card__path {
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--mat-sys-surface-container-highest) 75%, transparent);
+  color: var(--mat-sys-on-surface-variant);
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.file-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .file-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .file-card__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    border-top: 1px solid color-mix(in srgb, var(--mat-sys-outline) 35%, transparent);
+    padding-top: 0.85rem;
+  }
+}
