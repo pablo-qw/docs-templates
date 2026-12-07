@@ -66,6 +66,12 @@
   }
 }
 
+.file-card__preview {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
 .file-card__body {
   min-width: 0;
 }

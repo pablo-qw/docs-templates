@@ -1,6 +1,10 @@
 <mat-card appearance="outlined" class="file-card" [attr.data-category]="file().category">
   <div class="file-card__badge" aria-hidden="true">
-    <mat-icon>{{ file().icon }}</mat-icon>
+    @if (file().extension === 'PNG') {
+      <img class="file-card__preview" [src]="file().path" [alt]="''" />
+    } @else {
+      <mat-icon>{{ file().icon }}</mat-icon>
+    }
     <span>{{ file().extension }}</span>
   </div>
 
