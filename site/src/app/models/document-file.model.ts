@@ -59,4 +59,10 @@ export const DOCUMENTS: readonly DocumentFile[] = [
     'excel',
     'table_chart',
   ),
+  documentFile(
+    'logo-qw.png',
+    'Logo da empresa',
+    'outros',
+    'image',
+  ),
 ];
